@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Biz Wrapped 2026</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titan+One&family=Figtree:wght@500;700&family=Caveat:wght@600&display=swap">
+<style>
+:root{color-scheme:light;--cherry:#c4122f;--pink:#ffb5c8;--cream:#fff5ee;--choc:#35101a;--butter:#ffd25e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--choc);color:var(--choc);font:500 17px/1.5 Figtree,system-ui,sans-serif;overflow:hidden}
+h1,h2,.num,.big{font-family:"Titan One","Arial Rounded MT Bold",system-ui,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,11.6vw,96px)}
+h2{font-size:clamp(34px,8vw,60px)}
+p{margin:0;max-width:34ch;text-wrap:pretty}
+svg{display:block;width:100%;height:100%;overflow:visible}
+button{font:700 17px/1 Figtree,system-ui,sans-serif;border:0;cursor:pointer;color:inherit;min-height:48px;border-radius:24px;padding:0 24px}
+:focus-visible{outline:3px solid var(--butter);outline-offset:3px}
+
+#deck{height:100%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;outline:0}
+#deck::-webkit-scrollbar{display:none}
+section{cursor:default;flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;overflow-x:hidden;display:grid;padding:76px 24px 92px;background:var(--bg);color:var(--ink)}
+.in{margin:auto;width:100%;max-width:1080px;display:grid;gap:clamp(18px,3.5vh,36px);align-items:center;justify-items:center}
+.pic{width:100%;height:min(42vh,400px)}
+.txt{display:grid;gap:14px;justify-items:start;width:100%;max-width:440px}
+@media(min-width:860px){.in{grid-template-columns:1.1fr 1fr;gap:64px}.pic{height:min(62vh,540px)}.txt{max-width:none}p{font-size:19px}}
+
+.red{--bg:var(--cherry);--ink:#fff5ee}.pink{--bg:var(--pink);--ink:#35101a}
+.butter{--bg:var(--butter);--ink:#35101a}
+.cream{--bg:var(--cream);--ink:#35101a}.choc{--bg:var(--choc);--ink:#fff5ee}
+
+/* üstteki mumlar ve alttaki düğmeler */
+#bar{position:fixed;z-index:2;top:16px;left:20px;right:20px;display:flex;justify-content:space-between;max-width:560px;margin:auto;align-items:end;height:36px;pointer-events:none}
+#bar i{width:6px;height:20px;border-radius:3px;position:relative;background:repeating-linear-gradient(155deg,#fff5ee 0 4px,#ef6b88 4px 8px);box-shadow:0 0 0 1.5px #35101a}
+#bar i::before{content:"";position:absolute;left:50%;bottom:calc(100% + 2px);width:7px;height:11px;margin-left:-3.5px;border-radius:50% 50% 50% 50%/70% 70% 35% 35%;background:var(--butter);box-shadow:0 0 0 1.5px #35101a;transform:scale(0);transform-origin:50% 100%;transition:transform .35s}
+#bar i.lit::before{transform:scale(1)}
+nav{position:fixed;z-index:2;left:20px;right:20px;bottom:20px;display:flex;justify-content:space-between;gap:10px;pointer-events:none}
+nav button{white-space:nowrap;padding:0 18px;pointer-events:auto;background:#35101a;color:#fff5ee;box-shadow:0 0 0 2px #fff5ee}
+nav button:disabled{visibility:hidden}
+nav span{display:flex;gap:10px}
+nav span button{width:48px;padding:12px}nav svg{fill:currentColor}
+#play .b,#play.off .a{display:none}#play.off .b{display:block}#snd[aria-pressed=true] .b{display:none}
+#line{position:fixed;z-index:2;top:58px;left:20px;right:20px;max-width:560px;margin:auto;height:4px;border-radius:2px;background:rgb(140 95 104/.5);overflow:hidden;pointer-events:none}
+#line i{display:block;height:100%;background:var(--butter);box-shadow:inset 0 0 0 1px rgb(53 16 26/.35);transform:scaleX(0);transform-origin:0 50%}
+#line.no{visibility:hidden}
+#deck{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.go{background:var(--butter);color:#35101a}
+
+/* soru */
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;max-width:440px}
+.opts button{height:84px;font-size:38px;padding:0;background:#fff;box-shadow:inset 0 0 0 2px var(--choc);border-radius:20px;transition:transform .2s}
+.opts button:hover{transform:translateY(-3px)}
+.opts .no{opacity:.35}.opts .yes{background:var(--butter);transform:scale(1.06)}
+#ans{min-height:1.5em;font-weight:700}
+
+/* telefon */
+.phone{height:100%;aspect-ratio:9/14;max-width:100%;margin:auto;background:#fff;border:9px solid var(--choc);border-radius:38px;box-shadow:14px 16px 0 #e98aa4;display:flex;flex-direction:column;align-items:center;gap:10px;padding:24px 16px 0;overflow:hidden}
+.ava{width:74px;height:74px;flex:none;border-radius:50%;background:var(--cherry);padding:17px;box-shadow:0 0 0 4px #fff,0 0 0 7px var(--pink)}
+.bio{font-size:clamp(58px,11vh,92px);line-height:1.1}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:calc(100% + 24px);flex:1}
+.posts i{background:#ffe1e8}.posts i:nth-child(2n){background:#f7cbd6}
+
+.big{font-size:clamp(110px,34vw,230px);line-height:.9}
+.time{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:440px}
+.time div{background:#fff5ee;color:var(--choc);border-radius:20px;padding:14px 6px;text-align:center}
+.time .num{font-size:38px;display:block}
+.dg{display:inline-block;width:.76em;text-align:center}
+.big .dg{width:.66em}
+.count{margin:auto;width:100%;max-width:520px;display:grid;gap:16px;justify-items:center;text-align:center}
+.gone{display:none}
+.note{margin:0;width:100%;background:#fff5ee;color:#35101a;padding:clamp(16px,3vh,30px) clamp(20px,5vw,40px);box-shadow:10px 12px 0 #8d0a20;rotate:-1.5deg;display:grid;gap:.5em;font:600 clamp(19px,3.1vh,29px)/1.2 Caveat,cursive}
+.note p{max-width:none;font-size:inherit}
+.in.one{grid-template-columns:minmax(0,1fr);gap:24px;max-width:760px}
+.one .txt{max-width:none}
+.days3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,20px);width:100%;max-width:86vh}
+.days3 button{display:block;color:#35101a;height:auto;padding:8px 8px 0;background:#fff;border-radius:14px;box-shadow:inset 0 0 0 2px #35101a;font:400 clamp(15px,4.2vw,24px)/1 "Titan One",system-ui,sans-serif;transition:transform .2s}
+.days3 button span{display:block;padding:12px 0;white-space:nowrap}
+.days3 .ph{aspect-ratio:3/4;border-radius:8px;overflow:hidden;padding:8px}
+.days3 img{width:calc(100% + 16px);height:calc(100% + 16px);margin:-8px;max-width:none;object-fit:cover;display:block}
+.days3 em{color:var(--ink);display:grid;place-items:center;height:100%;font:500 13px/1.3 Figtree,sans-serif}
+.vid{justify-self:center;background:#fff;padding:12px;box-shadow:10px 12px 0 rgb(53 16 26/.28)}
+.vid>*{display:grid;place-content:center;justify-items:center;gap:14px;height:min(100vh - 350px,560px);max-width:100%;background:#35101a;color:#fff5ee}
+.vid>div{aspect-ratio:9/16}.vid svg{width:72px;height:72px}
+.days3 .no{opacity:.4}.days3 .yes{background:var(--butter);transform:scale(1.04)}
+#fotolarQ{grid-template-columns:repeat(2,minmax(0,1fr));max-width:max(200px,(100vh - 385px)*.72)}#fotolarQ button{padding:7px}#fotolarQ em{font-size:12px}
+@media(max-height:629px),(min-width:860px){#fotolarQ{grid-template-columns:repeat(4,minmax(0,1fr));max-width:min(100%,120vh)}}
+#kisiQ{display:flex}#kisiQ button{flex:var(--r) 1 16px}#kisiQ .ph{aspect-ratio:var(--r)}
+#kelimeQ{grid-template-columns:minmax(0,1fr);gap:14px;max-width:none}
+#kelimeQ .ph{display:none}#kelimeQ button{padding:6px 24px;text-align:left;font-size:clamp(30px,8.4vw,46px)}#kelimeQ .yes{background:var(--cherry);color:#fff5ee;transform:none}
+.ans{font-weight:700;justify-self:start}
+
+/* fotoğraf ve abajur */
+.has{container-type:size;display:flex;align-items:center;justify-content:center;--a:min((100cqh - 60px)*.75,(86cqw - 24px)/1.16)}
+.iki{gap:12px;--a:min((100cqh - 60px)*.75,(100cqw - 74px)/1.73)}.iki .photo:last-child{rotate:3deg}.iki .stk{right:-8px}
+.photo{position:relative;background:#fff;padding:12px 12px 0;box-shadow:10px 12px 0 rgb(53 16 26/.28);rotate:-3deg;color:#35101a}
+.photo img,.photo>div:first-child{display:grid;place-items:center;width:calc(var(--a)*var(--q));aspect-ratio:var(--r);object-fit:cover;background:#ffdbe4;text-align:center;font-size:15px}
+.photo b{display:block;padding:11px 0;text-align:left;white-space:nowrap;font:400 21px/1 "Titan One",system-ui,sans-serif}
+.stk{position:absolute;right:-34px;bottom:-14px;width:clamp(64px,27cqh,150px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--bg);border:5px solid #fff;padding:10px;rotate:6deg}
+#lampS .glow{opacity:0}
+#lampS.lit{--bg:#ffc2a8;--ink:#35101a}#lampS.lit .glow{opacity:1}
+
+/* son sayfa */
+.kolaj{container-type:size;position:relative;--a:min(35cqh,40cqw)}
+.yer{position:absolute;width:max-content;transform:translate(-50%,-50%)}
+.y0{left:25%;top:26%}.y1{left:75%;top:24%}.y2{left:25%;top:76%}.y3{left:75%;top:74%}.y4{left:50%;top:50%}
+.kolaj .photo{padding:7px;box-shadow:6px 8px 0 rgb(53 16 26/.28)}.y1 .photo,.y2 .photo{rotate:4deg}.y4 .photo{rotate:-1deg}
+.kalp{width:min(22cqw,110px)}.bos .kalp{width:min(60cqw,260px)}
+
+/* özet kartı */
+.card{width:100%;max-width:400px;background:var(--cherry);color:var(--cream);border-radius:28px;padding:24px;box-shadow:12px 14px 0 var(--pink)}
+.card h2{font-size:34px;margin-bottom:8px}
+.card dl{margin:0}
+.card dl div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:7px 0;border-top:2px solid #e24a62}
+.card dt{font-size:16px;white-space:nowrap}
+.card dd{margin:0;font:400 23px/1.1 "Titan One",system-ui,sans-serif;text-align:right;white-space:nowrap}
+
+.card .uzun{white-space:normal;font-size:19px;text-wrap:balance}
+
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.out .fl{opacity:0;transform:scale(0)}
+.fl{transform-box:fill-box;transform-origin:50% 100%;transition:transform .4s,opacity .4s}
+@media(prefers-reduced-motion:no-preference){
+.on .fl{animation:fl 1.1s ease-in-out infinite alternate}.out .fl{animation:none!important}
+.on .pop{animation:pop .6s both cubic-bezier(.3,1.5,.5,1)}
+.on .dot{animation:dot 1.2s infinite}.on .dot:nth-of-type(2){animation-delay:.2s}.on .dot:nth-of-type(3){animation-delay:.4s}
+.on .arc{animation:arc 2s both ease-out}
+}
+@keyframes fl{to{transform:scale(.93,1.1) rotate(2deg)}}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+@keyframes dot{50%{opacity:.25}}
+@keyframes arc{from{stroke-dashoffset:460}}
+@media(max-width:859px) and (max-height:750px){.in{gap:16px}.pic{height:35vh}h1{font-size:42px}h2{font-size:30px}.txt{gap:10px}.txt p{font-size:16px;line-height:1.42}.note{font-size:20px;line-height:1.12;padding-block:14px}}
+@media(min-width:860px) and (max-height:700px){h2{font-size:46px}.days3{max-width:68vh}}
+@media(max-height:640px){.card{padding:16px 20px}.card h2{font-size:26px;margin-bottom:4px}.card dl div{padding:4px 0}.card dd{font-size:19px}h2{font-size:30px}.pic{height:34vh}section{padding-top:64px}}
+@media(max-width:859px) and (max-height:600px){.pic{height:31vh}h1{font-size:36px}h2{font-size:26px}.txt p{font-size:15px}#kelimeQ{gap:8px}#kelimeQ button{font-size:26px}section{padding-bottom:84px}}
+@media(max-width:859px){.pic.kolaj{height:min(54vh,480px)}}
+</style>
+</head>
+<body>
+<div id="bar" aria-hidden="true"></div>
+<div id="line" aria-hidden="true"><i></i></div>
+<main id="deck" tabindex="0" aria-label="Biz Wrapped 2026">
+
+<section data-muzik="muzik/1.mp3" class="red"><div class="in">
+  <div class="pic" data-art="cover"></div>
+  <div class="txt"><h1>Biz Wrapped 2026</h1><p>Yılımızın özeti hazır. Başrolde sen varsın.</p><button class="go" id="start">Başlat</button></div>
+</div></section>
+
+<section class="pink"><div class="in">
+  <div class="pic" data-art="meet"></div>
+  <div class="txt"><h2>2024’te tanıştık</h2><p>Her şeyin başladığı yıl. İkimizin de sonrasından haberi yoktu. İnsan, hayatının en önemli anının o olduğunu çok sonradan fark edebiliyormuş.</p></div>
+</div></section>
+
+<section class="cream"><div class="in">
+  <div class="pic" data-art="leaf"></div>
+  <div class="txt"><h2>1 Mart 2025, ilk buluşmamız</h2><p>O gün ders çalışmayacağımızı ikimiz de biliyorduk. Çok heyecanlıydı. Tam 7 saat neler konuştuk.</p></div>
+</div></section>
+
+<section class="pink"><div class="in">
+  <div class="pic" data-art="apart"></div>
+  <div class="txt"><h2>O günlerden bugünlere bakma şansımız olsaydı nasıl olurdu?</h2></div>
+</div></section>
+
+<section data-muzik="muzik/10.mp3" class="choc"><div class="in">
+  <div class="pic" data-art="y26"></div>
+  <div class="txt"><h2>2026 ve sonrası</h2><p>Bu yıl o mum yeniden yandı.</p></div>
+</div></section>
+
+<section class="cream" data-bekle data-gate><div class="in">
+  <div class="txt"><h2>30 Ağustos, güneşin doğduğu gün</h2><p>Bu günü kutlamam gerekiyordu ve ben bir şey yaptım.</p></div>
+  <div class="txt"><p><strong>Sence hangisi?</strong></p>
+    <div class="opts" id="opts"><button id="o1" aria-label="Kutlama yüzü">🥳</button><button id="o2" aria-label="Kalp">❤️</button><button id="o3" aria-label="Pasta" data-ok>🎂</button><button id="o4" aria-label="Balon">🎈</button></div>
+    <p id="ans" role="status">Birine dokun.</p></div>
+</div></section>
+
+<section data-muzik="muzik/2.mp3" class="pink"><div class="in">
+  <div class="pic"><div class="phone pop"><div class="ava"><svg viewBox="0 0 24 22"><path fill="#fff5ee" d="M12 21C4 15 1 11 1 7a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 4-3 8-11 14z"/></svg></div><div class="bio">🎂</div><div class="posts"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+  <div class="txt"><h2>Yılın emojisi: pasta</h2><p>Sen onu gördün. Aramızda bir şeylerin bitmediğini ve bitemeyeceğini fark ettin.</p></div>
+</div></section>
+
+<section class="choc"><div class="in">
+  <div class="pic" data-art="night"></div>
+  <div class="txt"><h2>31 Ağustos gecesi o mesaj geldi</h2></div>
+</div></section>
+
+<section class="red"><div class="in">
+  <div class="pic" data-art="clock"></div>
+  <div class="txt"><h2>1 Eylül’de 5,5 saat konuştuk</h2><p>Öğlen 1 saat, gece 4,5 saat. Aramızdaki her şeyi o gece çözdük. O telefonu kapatmak istememiştik.</p></div>
+</div></section>
+
+<section data-muzik="muzik/3.mp3" class="cream"><div class="in">
+  <div class="pic" data-art="gift"></div>
+  <div class="txt"><h2>14 Eylül, benim doğum günüm</h2><p>İki hafta boyunca uzak şehirlerdeydik, sadece mesajlar ve konuşmalar vardı. O gün İstanbul’a geldim.</p><p>Barıştıktan sonra ilk kez yüz yüzeydik. O kadar özlemiştik ki.</p></div>
+</div></section>
+
+<section class="pink"><div class="in">
+  <div class="pic" data-art="three"></div>
+  <div class="txt"><h2>17 Eylül’de kardeşinle tanıştım</h2><p>Beni hayatındaki en yakınlarından biriyle tanıştırdın.</p></div>
+</div></section>
+
+<section class="red"><div class="in">
+  <div class="pic" data-art="kiss"></div>
+  <div class="txt"><h2>21 Eylül, ilk “seni seviyorum”</h2><p>İlk öpüşmemiz. İlk uzun uzun sarılmamız. Hepsi aynı güne sığdı, duygusu hâlâ sığmıyor.</p></div>
+</div></section>
+
+<section class="choc"><div class="in">
+  <div class="pic" data-art="hint"></div>
+  <div class="txt"><h2>26 Eylül’de öyle bir şey söyledin ki</h2></div>
+</div></section>
+
+<section data-muzik="muzik/4.mp3" class="red"><div class="in">
+  <div class="pic" data-art="together"></div>
+  <div class="txt"><h2>27 Eylül’de sevgili olduk</h2><p>Hayatımızın en önemli anlarından biri. Öncesinde de farklı düşünmüyorduk ki zaten.</p></div>
+</div></section>
+
+<section class="choc"><div class="in">
+  <div class="pic" data-art="one"></div>
+  <div class="txt"><h2>1 Ekim, çok özel bir gün</h2><p>Fotoğraf çekecek kadar bile birbirimizden kopamadığımız gün. Bu sebepten bugünün fotoğrafı yok.</p></div>
+</div></section>
+
+<section class="butter"><div class="in">
+  <div class="pic" data-art="car"></div>
+  <div class="txt"><h2>2 Ekim, ilk uzun yolumuz</h2><p>İzmit’e yanıma gelmiştin. Seni İstanbul’a bıraktım. Her şey o kadar güzeldi ki o trafik ve o yol hiç bitmesin istedim.</p></div>
+</div></section>
+
+<section class="pink"><div class="in">
+  <div class="pic" data-art="ferry"></div>
+  <div class="txt"><h2>8 Ekim, ilk vapurumuz</h2><p>Üsküdar’dan Karaköy’e geçtik, oradan Galata Kulesi’ne gittik. Kuleye çıkamadık ama 2027’de o kuleye çıkacağız.</p></div>
+</div></section>
+
+<section data-muzik="muzik/5.mp3" class="cream"><div class="in">
+  <div class="pic" data-art="wed"></div>
+  <div class="txt"><h2>26 Ekim’de bir banka oturduk</h2><p>Tam evlendirme dairesinin önünde. Tesadüfün de böylesi.</p></div>
+</div></section>
+
+<section class="red"><div class="in">
+  <div class="pic" data-art="style"></div>
+  <div class="txt"><h2>28 Ekim, yeni tarzım</h2><p>Kendime kıyafet almaya gitmiştim. Sen bana sıfırdan bir tarz yarattın. Ne kadar zevkli olduğunu bir kez daha kanıtladın.</p></div>
+</div></section>
+
+<section class="butter"><div class="in">
+  <div class="pic" data-art="aura"></div>
+  <div class="txt"><h2>6 Kasım’ın aurası</h2><p>O kahvecinin önündeki dakikaların etkisinden çıkamadım. Çok güzel, çok özel bir gündü. Enerjisi de aurası da senden geliyordu.</p></div>
+</div></section>
+
+<section data-muzik="muzik/12.mp3" class="red" data-sn="25"><div class="in one">
+  <div class="txt"><h2>24 Kasım, Öğretmenler Günün</h2></div>
+  <blockquote class="note"><p>Bulunduğun her yere güzellik getiriyorsun. Benim hayatıma kattığın güzellikler bunun en güzel örneği.</p><p>Seni tanıyacak öğrencilerin ne kadar şanslı olacağını tahmin edebiliyorum. Çünkü sen onlara bir şeyler öğretmekle kalmayacak, hayatlarına da güzellik katacaksın.</p><p>Gülüşün hiç eksilmesin.</p><p>Öğretmenler günün kutlu olsun, güzelim. &lt;3</p></blockquote>
+</div></section>
+
+<section class="pink"><div class="in">
+  <div class="pic" data-art="box"></div>
+  <div class="txt"><h2>Günlüğün rengi bile tuttu</h2><p>Kutuda notun yanında bir çiçek, fotoğrafımız ve bir günlük vardı. Meğer almayı düşündüğün modelin aynısıymış, rengi rengine. Birbirimizin aklının içinde miyiz ne?</p></div>
+</div></section>
+
+<section data-muzik="muzik/6.mp3" class="choc"><div class="in">
+  <div class="pic" data-art="mic"></div>
+  <div class="txt"><h2>26 Kasım’da beni izlemeye geldin</h2><p>Üniversitedeki konuşmam için İzmit’e geldin. Seni hocalarımla tanıştırdım, sanki ailemle tanıştırıyordum.</p><p>Selfie olmayan ilk fotoğrafımız da o gün çekildi.</p></div>
+</div></section>
+
+<section class="choc" id="lampS"><div class="in">
+  <div class="pic" data-art="lamp"></div>
+  <div class="txt"><h2>28 Kasım, en değerli eşya</h2><p>Kargoyla sen göndermiştin. Değer verdiğim ilk ev eşyam bu oldu.</p><button class="go" id="lampB" aria-pressed="false">Lambayı yak</button></div>
+</div></section>
+
+<section class="cream"><div class="in">
+  <div class="pic" data-art="frame"></div>
+  <div class="txt"><h2>Evin en değerli köşesi</h2></div>
+</div></section>
+
+<section data-muzik="muzik/7.mp3" class="red"><div class="in">
+  <div class="pic" data-art="home"></div>
+  <div class="txt"><h2>10 Aralık</h2><p>Birbirimize en çok vakit ayırdığımız gün. Bir aile gibiydik. Her günümüz gibi bugün de bitmesin istedim.</p></div>
+</div></section>
+
+<section class="choc"><div class="in">
+  <div class="pic" data-art="film"></div>
+  <div class="txt"><h2>18 Aralık, ilk sinemamız</h2><p>Avengers: Doomsday. O filme benim için geldin.</p></div>
+</div></section>
+
+<section class="butter"><div class="in">
+  <div class="pic" data-art="bowl"></div>
+  <div class="txt"><h2>19 Aralık, bowling</h2><p>Seni en yakın arkadaşımla tanıştırdım. O da yanımızda diye birbirimize pek dokunamadık. Günün en zor kısmı bowling değildi.</p></div>
+</div></section>
+
+<section data-muzik="muzik/11.mp3" class="pink"><div class="in">
+  <div class="pic" data-art="zero"></div>
+  <div class="txt"><h2>Barıştığımızdan beri sıfır sorun</h2><p>Eskiden bizi yoran iki şey vardı: iletişim ve güven. İkisini de çözdük.</p></div>
+</div></section>
+
+<section class="choc"><div class="count">
+  <div class="big" id="days">95</div><h2>gündür sevgiliyiz</h2>
+  <div class="time"><div><span class="num" id="hh">00</span>saat</div><div><span class="num" id="mm">00</span>dakika</div><div><span class="num" id="ss">00</span>saniye</div></div>
+  <p>27 Eylül’den beri sayıyor. Durdurma düğmesi koymadım.</p>
+</div></section>
+
+<section data-muzik="muzik/13.mp3" class="cream" id="best" data-gate><div class="in one">
+  <div class="txt"><h2>Yılın günü hangisi?</h2><p>Her günümüz buraya aday ve hepsi çok güzel ama bizim birincimizi seçmen gerekiyor.</p></div>
+  <div class="days3" id="bestQ"></div>
+  <p class="ans" id="bestA" role="status">Bir güne dokun.</p>
+</div></section>
+
+<section class="pink" id="fotolar" data-bekle data-gate><div class="in one">
+  <div class="txt"><h2>Yılın fotoğrafı hangisi?</h2><p>Benim en çok baktığım fotoğrafı bul.</p></div>
+  <div class="days3" id="fotolarQ"></div>
+  <p class="ans" id="fotolarA" role="status">Bir fotoğrafa dokun.</p>
+</div></section>
+
+<section class="choc" id="secim"><div class="in">
+  <div class="pic" data-art="secim"></div>
+  <div class="txt"><h2>Yılın fotoğrafı</h2><p>Fotoğrafların hepsi çok iyi ve buraya eklemeyerek haksızlık ettiğim o kadar çok fotoğraf var ki...</p><p>Ama bir tane seçecek olsaydık ben bunu seçerdim.</p></div>
+</div></section>
+
+<section class="butter" id="kelime" data-kal="1" data-gate><div class="in one">
+  <div class="txt"><h2>Yılın kelimesi hangisi?</h2><p>Bizim yılımızı tek kelimeyle anlat deseler, hangisini seçerdik?</p></div>
+  <div class="days3" id="kelimeQ"></div>
+  <p class="ans" id="kelimeA" role="status">Bir kelimeye dokun.</p>
+</div></section>
+
+<section data-muzik="muzik/8.mp3" class="red" data-bekle id="kisi" data-gate><div class="in one">
+  <div class="txt"><h2>Peki yılın kişisi kim?</h2><p>Adaylar çok güçlü, iyi düşün.</p></div>
+  <div class="days3" id="kisiQ"></div>
+  <p class="ans" id="kisiA" role="status">Bir adaya dokun.</p>
+</div></section>
+
+<section data-bekle data-muzik="muzik/14.mp3" class="cream"><div class="in">
+  <div class="card pop"><h2>2026 özetimiz</h2><dl>
+    <div><dt>Yılın emojisi</dt><dd>Pasta</dd></div>
+    <div><dt>En uzun konuşma</dt><dd>6,5 saat</dd></div>
+    <div><dt>Yılın kelimesi</dt><dd>Biz</dd></div>
+    <div><dt>Yılın günü</dt><dd>1 Ekim</dd></div>
+    <div><dt>Yılın şarkısı</dt><dd class="uzun">Sen Benim Şarkılarımsın</dd></div>
+    <div><dt>Çözülemeyen sorun</dt><dd>0</dd></div>
+    <div><dt>Yılın kişisi</dt><dd>Sen</dd></div></dl></div>
+  <div class="txt"><p>Ekran görüntüsünü al, bu kart ikimizin.</p></div>
+</div></section>
+
+<section data-muzik="yok" class="pink"><div class="in one">
+  <div class="txt"><h2>Sana söyleyeceklerim var</h2></div>
+  <div class="vid" id="vid"></div>
+</div></section>
+
+<section data-muzik="muzik/9.mp3" class="choc" data-bekle id="end"><div class="in">
+  <div class="pic" data-art="wish"></div>
+  <div class="txt"><h2 id="endT">Bu yıl bana seni kazandırdı</h2><p id="endP">Doğum gününde mumlarını birlikte üfleyemedik. Bunlar senin. Bir dilek tut.</p><button class="go" id="blow">Mumları üfle</button></div>
+</div></section>
+
+<section class="pink" id="son"><div class="in">
+  <div class="pic kolaj" id="kolaj"></div>
+  <div class="txt"><h2>Seni çok seviyorum ❤️</h2></div>
+</div></section>
+</main>
+<nav><button id="prev">Geri</button><span><button id="play" aria-label="Otomatik geçişi durdur"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="b" d="M8 4l12 8-12 8z"/></svg></button><button id="snd" aria-pressed="false" aria-label="Müziği aç"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l11-2v14a3.5 3 0 1 1-2-2.7V6.5L11 7.8V18a3.5 3 0 1 1-2-2.7z"/><path class="b" d="M3 3l18 18" stroke="#ffd25e" stroke-width="2.5" stroke-linecap="round"/></svg></button></span><button id="next">İleri</button></nav>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+{
+const $=i=>document.getElementById(i), C='#c4122f',P='#ffb5c8',W='#fff5ee',K='#35101a',B='#ffd25e';
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---- çizimler ---- */
+const flame=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="fl"><path fill="${B}" d="M0-52C6-36 19-26 19-11A19 19 0 0 1-19-11C-19-24-6-32 0-52z"/><path fill="#fff" d="M0-26C3-18 9-14 9-6A9 9 0 0 1-9-6C-9-13-3-17 0-26z"/></g></g>`;
+const stick=(x,y,w,h,c)=>`<g transform="translate(${x} ${y})"><path d="M0-${h}v-12" stroke="${K}" stroke-width="4" stroke-linecap="round"/><rect x="${-w/2}" y="${-h}" width="${w}" height="${h}" rx="${w*.2}" fill="${c}"/><path d="M${w*.22}-${h}h${w*.1}a${w*.18} ${w*.18} 0 0 1 ${w*.18} ${w*.18}V-${w*.2}a${w*.18} ${w*.18} 0 0 1-${w*.18} ${w*.18}h-${w*.1}z" fill="${K}" opacity=".16"/></g>`;
+const face=(x,y,look,happy)=>`<g transform="translate(${x} ${y})" fill="${K}"><circle cx="${-11+look}" r="4.5"/><circle cx="${11+look}" r="4.5"/><path d="${happy?'M-9 12q9 11 18 0':'M-8 18q8-7 16 0'}" transform="translate(${look} 0)" fill="none" stroke="${K}" stroke-width="4" stroke-linecap="round"/></g>`;
+const cake=(cx,y,w,h,body,ice,plate)=>{const l=cx-w/2,n=6,s=w/n;let d=`M${l} ${y+18}Q${l} ${y} ${l+18} ${y}H${l+w-18}Q${l+w} ${y} ${l+w} ${y+18}V${y+h*.3}`;
+ for(let i=0;i<n;i++)d+=`q${-s/2} ${i%2?58:30} ${-s} 0`;
+ return `<ellipse cx="${cx}" cy="${y+h+4}" rx="${w*.62}" ry="17" fill="${plate}"/><path d="M${l} ${y+18}V${y+h-14}Q${l} ${y+h} ${l+14} ${y+h}H${l+w-14}Q${l+w} ${y+h} ${l+w} ${y+h-14}V${y+18}z" fill="${body}"/><path d="M${l+w*.84} ${y+10}H${l+w}V${y+h-14}Q${l+w} ${y+h} ${l+w-14} ${y+h}H${l+w*.84}z" fill="${K}" opacity=".14"/><rect x="${l}" y="${y+h*.68}" width="${w}" height="11" fill="${ice}"/><path d="${d}z" fill="${ice}"/>`};
+const heart=(x,y,k,c)=>`<path transform="translate(${x} ${y}) scale(${k})" fill="${c}" d="M0 10C-9 3-12-1-12-5A6 6 0 0 1 0-8 6 6 0 0 1 12-5C12-1 9 3 0 10z"/>`;
+const word=(x,y,t,z,c)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Titan One,sans-serif" font-size="${z}" fill="${c}">${t}</text>`;
+const pal=(x,y,h,c,look,happy,fl)=>stick(x,y,70,h,c)+face(x,y-h+56,look,happy)+(fl?flame(x,y-h-10,.8):'');
+const cherry=(x,y)=>`<path d="M${x} ${y-12}q4-22 20-28" fill="none" stroke="${K}" stroke-width="4" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="15" fill="#e8344f"/><circle cx="${x-5}" cy="${y-5}" r="4" fill="#fff"/>`;
+const svg=(b,s)=>`<svg viewBox="${b}" aria-hidden="true">${s}</svg>`;
+const art={
+cover:()=>svg('0 0 400 380',cake(200,235,330,120,P,W,'#8d0a20')+cake(200,140,220,96,W,P,'none')+cherry(64,222)+cherry(336,222)
+  +[[130,B],[177,P],[223,B],[270,P]].map(([x,c])=>stick(x,142,17,58,c)+flame(x,70,.72)).join('')),
+apart:()=>svg('0 0 400 340',`<ellipse cx="200" cy="312" rx="190" ry="15" fill="#e98aa4"/><g transform="rotate(-7 85 310)">${stick(85,310,74,190,C)+face(85,185,-9,0)}</g><g transform="rotate(7 315 310)">${stick(315,310,74,160,W)+face(315,215,9,0)}</g><g fill="none" stroke="${W}" stroke-width="7" stroke-linecap="round"><path d="M108 92q-16-16 0-32t0-34"/><path d="M296 122q16-16 0-32t0-34"/></g>`),
+night:()=>svg('0 0 400 340',`<circle cx="318" cy="66" r="46" fill="${B}"/><circle cx="298" cy="54" r="42" fill="${K}"/>${[[40,50],[110,22],[190,60],[240,20],[372,150],[20,150]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.5" fill="${W}"/>`).join('')}
+  <g class="pop" style="transform-origin:200px 200px"><path d="M66 118H334a34 34 0 0 1 34 34v70a34 34 0 0 1-34 34H112L52 300l12-46a34 34 0 0 1-32-32v-70a34 34 0 0 1 34-34z" fill="${P}"/><g fill="${C}"><circle class="dot" cx="140" cy="187" r="17"/><circle class="dot" cx="200" cy="187" r="17"/><circle class="dot" cx="260" cy="187" r="17"/></g></g>
+  <g class="pop" style="transform-origin:352px 118px"><circle cx="352" cy="122" r="27" fill="${C}" stroke="${K}" stroke-width="6"/><text x="352" y="133" text-anchor="middle" font-family="Titan One,sans-serif" font-size="30" fill="${W}">1</text></g>`),
+clock:()=>{const r=140,pt=d=>{const a=d*Math.PI/180;return `${200+r*Math.sin(a)} ${180-r*Math.cos(a)}`},sl=(a,b,f,c)=>`<path d="M200 180L${pt(a)}A${r} ${r} 0 0 1 ${pt(b)}z" fill="${f}"/><path class="arc" d="M${pt(a)}A${r} ${r} 0 0 1 ${pt(b)}" fill="none" stroke="${c}" stroke-width="16" stroke-dasharray="460"/>`;
+  return svg('0 0 400 360',`<circle cx="208" cy="190" r="164" fill="#8d0a20"/><circle cx="200" cy="180" r="164" fill="${W}"/>${sl(0,30,B,'#e0a100')}${sl(34,169,P,C)}
+  ${Array.from({length:12},(_,i)=>`<rect x="197" y="${i%3?52:48}" width="6" height="${i%3?10:18}" rx="3" fill="${K}" transform="rotate(${i*30} 200 180)"/>`).join('')}${word(200,222,'5,5',118,K)}`)},
+meet:()=>svg('0 0 400 340',`<ellipse cx="200" cy="314" rx="180" ry="15" fill="#e98aa4"/>${pal(120,312,180,C,7,1,1)}${pal(280,312,156,W,-7,1,1)}`),
+leaf:()=>svg('0 0 400 360',`<g transform="rotate(-4 200 190)"><rect x="82" y="46" width="250" height="290" rx="26" fill="${P}"/><rect x="70" y="34" width="250" height="290" rx="26" fill="#fff"/><path d="M70 104V60a26 26 0 0 1 26-26H294a26 26 0 0 1 26 26v44z" fill="${C}"/><g fill="${K}"><rect x="126" y="16" width="14" height="42" rx="7"/><rect x="250" y="16" width="14" height="42" rx="7"/></g>${word(195,92,'Mart',36,W)}${word(178,264,'1',150,K)}${heart(262,236,2.1,C)}${word(195,306,'2025',28,K)}</g>`),
+y26:()=>svg('0 0 400 340',`<ellipse cx="200" cy="318" rx="190" ry="14" fill="#5d2231"/>${['2','0','2','6'].map((n,i)=>word(62+i*92,310,n,138,[P,C,W,P][i])).join('')}${[62,154,246,338].map((x,i)=>`<path d="M${x} 206v-22" stroke="${B}" stroke-width="6" stroke-linecap="round"/>${flame(x,172,1.15)}`).join('')}`),
+gift:()=>svg('0 0 400 360',`<ellipse cx="205" cy="334" rx="160" ry="14" fill="${P}"/><rect x="80" y="160" width="240" height="172" rx="14" fill="${C}"/><path d="M270 160h36a14 14 0 0 1 14 14V318a14 14 0 0 1-14 14h-36z" fill="${K}" opacity=".16"/><rect x="178" y="160" width="44" height="172" fill="${B}"/><rect x="62" y="112" width="276" height="60" rx="14" fill="#dd2c49"/><rect x="178" y="112" width="44" height="60" fill="${B}"/><g fill="none" stroke="${B}" stroke-width="20" stroke-linejoin="round"><path d="M200 108C120 110 104 30 146 30c34 0 54 44 54 78z"/><path d="M200 108c80 2 96-78 54-78-34 0-54 44-54 78z"/></g><circle cx="200" cy="106" r="17" fill="#e0a100"/>`),
+kiss:()=>{const e=(x,y)=>`<path d="M${x-9} ${y}q9 9 18 0" fill="none" stroke="${K}" stroke-width="4.5" stroke-linecap="round"/>`;return svg('0 0 400 360',`${heart(200,82,7,'#dd2c49')}${heart(200,82,4.6,P)}<ellipse cx="200" cy="336" rx="150" ry="14" fill="#8d0a20"/><g transform="rotate(6 160 334)">${stick(138,334,84,186,P)+e(130,206)+e(158,206)}<path d="M168 226q-7 5-2 11" fill="none" stroke="${K}" stroke-width="4.5" stroke-linecap="round"/><circle cx="120" cy="226" r="8" fill="#ef6b88"/></g><g transform="rotate(-6 240 334)">${stick(262,334,84,172,W)+e(242,220)+e(270,220)}<path d="M232 240q7 5 2 11" fill="none" stroke="${K}" stroke-width="4.5" stroke-linecap="round"/><circle cx="280" cy="240" r="8" fill="${P}"/></g>`)},
+three:()=>svg('0 0 400 340',`<ellipse cx="200" cy="314" rx="186" ry="15" fill="#e98aa4"/>${pal(84,312,186,C,7,1,1)}${pal(204,312,164,W,-4,1,1)}${pal(314,312,120,B,-7,1,1)}`),
+hint:()=>svg('0 0 400 340',`<path d="M70 40H330a36 36 0 0 1 36 36V210a36 36 0 0 1-36 36H150L78 312l10-66H70a36 36 0 0 1-36-36V76A36 36 0 0 1 70 40z" fill="${W}"/><g fill="${P}"><rect x="72" y="82" width="150" height="24" rx="12"/><rect x="236" y="82" width="86" height="24" rx="12"/><rect x="72" y="126" width="92" height="24" rx="12"/><rect x="178" y="126" width="144" height="24" rx="12"/><rect x="72" y="170" width="120" height="24" rx="12"/></g><g class="pop" style="transform-origin:330px 226px">${heart(326,226,4.6,K)}${heart(326,226,3.8,C)}</g>`),
+one:()=>svg('0 0 400 360',`<ellipse cx="200" cy="342" rx="120" ry="12" fill="${K}" opacity=".3"/><g fill="none" stroke="${P}" stroke-width="5" stroke-linecap="round"><path d="M140 196q0 80 60 138"/><path d="M264 176q4 90-64 158"/></g>${heart(266,96,7.6,P)}${heart(136,118,8.4,C)}<g fill="#fff" opacity=".8"><ellipse cx="84" cy="78" rx="13" ry="20" transform="rotate(35 84 78)"/><ellipse cx="220" cy="62" rx="11" ry="17" transform="rotate(35 220 62)"/></g><path d="M186 326h28l8 18h-44z" fill="${C}"/>`),
+car:()=>svg('0 0 400 340',`<circle cx="306" cy="84" r="48" fill="#fff"/><path d="M0 262V236Q0 214 20 204Q90 160 160 204T384 186Q400 190 400 206V262z" fill="#f2a93b"/><rect y="250" width="400" height="92" rx="20" fill="${K}"/><g fill="${W}">${[26,124,222,320].map(x=>`<rect x="${x}" y="308" width="56" height="8" rx="4"/>`).join('')}</g>
+  <path d="M96 196l28-62a22 22 0 0 1 20-13h92a26 26 0 0 1 20 9l54 66z" fill="${C}"/><path d="M122 190l22-46h40v46zM196 144h36a14 14 0 0 1 10 5l34 41h-80z" fill="#cfeaf2"/><path d="M62 212a22 22 0 0 1 22-22H314a40 40 0 0 1 40 40v22a12 12 0 0 1-12 12H74a12 12 0 0 1-12-12z" fill="${C}"/><path d="M62 240H354v12a12 12 0 0 1-12 12H74a12 12 0 0 1-12-12z" fill="${K}" opacity=".2"/><rect x="334" y="212" width="20" height="16" rx="8" fill="#fff"/>${[126,290].map(x=>`<circle cx="${x}" cy="264" r="30" fill="#1d070d"/><circle cx="${x}" cy="264" r="13" fill="${P}"/>`).join('')}
+  ${heart(163,172,1.1,C)}${heart(222,172,1.1,C)}<path d="M79 24v150" stroke="${K}" stroke-width="8"/><rect x="8" y="14" width="142" height="74" rx="12" fill="#fff" stroke="${K}" stroke-width="5"/><g font-family="Figtree,sans-serif" font-weight="700" font-size="24" text-anchor="middle"><text x="79" y="45" fill="${K}">İzmit</text><text x="79" y="74" fill="${C}">İstanbul</text></g>`),
+ferry:()=>svg('0 0 400 350',`<circle cx="92" cy="80" r="42" fill="${W}"/><path d="M200 214V190h30v-20h26v24h84v-30h34v50h26v36H200z" fill="#ef8ba5"/><g><rect x="286" y="82" width="52" height="136" fill="${C}"/><rect x="322" y="82" width="16" height="136" fill="${K}" opacity=".18"/><rect x="278" y="74" width="68" height="14" rx="4" fill="${W}"/><path d="M284 74L312 14l28 60z" fill="${K}"/>${[298,319].map(x=>`<path d="M${x-5} 118v-10a5 5 0 0 1 10 0v10z" fill="${W}"/>`).join('')}</g>
+  <path d="M0 240H400V326a24 24 0 0 1-24 24H24a24 24 0 0 1-24-24z" fill="${C}"/><path d="M42 226H330l-26 56H76z" fill="${K}"/><path d="M46 226H330l-6 13H50z" fill="${B}"/><rect x="76" y="182" width="216" height="44" rx="6" fill="#fff"/><rect x="106" y="146" width="136" height="38" rx="6" fill="${W}"/><rect x="146" y="96" width="38" height="52" fill="${B}"/><rect x="146" y="96" width="38" height="14" fill="${K}"/><g fill="${K}">${[0,1,2,3,4,5].map(i=>`<rect x="${90+i*33}" y="194" width="22" height="18" rx="4"/>`).join('')}${[0,1,2,3].map(i=>`<rect x="${116+i*31}" y="156" width="22" height="16" rx="4"/>`).join('')}</g>
+  <g fill="none" stroke="${W}" stroke-width="6" stroke-linecap="round"><path d="M14 304q20-14 40 0t40 0 40 0 40 0"/><path d="M190 316q20-14 40 0t40 0 40 0 40 0"/></g><g fill="none" stroke="${K}" stroke-width="5" stroke-linecap="round"><path d="M186 44q12-12 22 0 10-12 22 0"/><path d="M20 140q9-9 17 0 8-9 17 0"/></g>`),
+wed:()=>svg('0 0 400 350',`<rect y="306" width="400" height="16" rx="8" fill="${P}"/><rect x="54" y="118" width="292" height="190" fill="${P}"/><rect x="306" y="118" width="40" height="190" fill="${K}" opacity=".12"/><path d="M36 122L200 26l164 96z" fill="${C}"/>${heart(200,86,2.4,W)}<rect x="66" y="132" width="268" height="34" rx="6" fill="#fff"/>${word(200,157,'Evlendirme Dairesi',22,K)}<path d="M166 308V232a34 34 0 0 1 68 0v76z" fill="${C}"/><path d="M200 200v108" stroke="${W}" stroke-width="4"/>${[88,266].map(x=>`<rect x="${x}" y="186" width="46" height="56" rx="6" fill="#fff"/>`).join('')}
+  <g fill="${K}"><rect x="66" y="290" width="150" height="11" rx="5"/><rect x="66" y="262" width="150" height="9" rx="4"/><path d="M78 262h9v74h-9zM195 262h9v74h-9z"/></g><g transform="translate(116 292) scale(.52)">${pal(0,0,120,B,6,1,1)}</g><g transform="translate(162 292) scale(.52)">${pal(0,0,104,W,-6,1,1)}</g>`),
+style:()=>svg('0 0 400 360',`<path d="M200 74V54a18 18 0 1 0-18-18" fill="none" stroke="${B}" stroke-width="9" stroke-linecap="round"/><path d="M96 124L200 72l104 52" fill="none" stroke="${B}" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/><path d="M158 94L84 126 34 292l54 18 24-84V338H288V226l24 84 54-18-50-166-74-32z" fill="${W}"/><path d="M158 94l42 60 42-60-16-6H174z" fill="${P}"/><path d="M158 94L140 160l28 10-12 18 44 150V154zM242 94l18 66-28 10 12 18-44 150V154z" fill="${K}"/><path d="M200 154v184" stroke="${W}" stroke-width="3"/><path d="M262 106l54 20 50 166-54 18-24-84V338h-26z" fill="${K}" opacity=".13"/>${heart(262,214,1.5,C)}`),
+aura:()=>svg('0 0 400 360',`${Array.from({length:14},(_,i)=>`<path d="M186 180L172-${i%2?20:0}H228L214 180z" fill="${i%2?W:'#ffb13b'}" transform="rotate(${i*360/14} 200 180)"/>`).join('')}<circle cx="200" cy="180" r="112" fill="${B}"/><circle cx="200" cy="180" r="94" fill="${P}"/>${heart(200,186,6.2,C)}${face(200,172,0,1)}`),
+box:()=>svg('0 0 400 360',`<ellipse cx="200" cy="340" rx="180" ry="14" fill="#e98aa4"/><g transform="rotate(-10 110 160)"><rect x="60" y="78" width="104" height="150" rx="8" fill="${C}"/><rect x="60" y="78" width="16" height="150" fill="${K}" opacity=".25"/>${word(120,150,'Günlük',21,W)}</g><g transform="rotate(7 290 150)"><rect x="236" y="70" width="112" height="136" fill="#fff"/><rect x="246" y="80" width="92" height="92" fill="${B}"/>${heart(292,128,2.4,C)}</g><path d="M200 230V84" stroke="#3f8f5a" stroke-width="8"/><path d="M200 170q-34-4-36-34 32 2 36 34z" fill="#3f8f5a"/>${[0,72,144,216,288].map(a=>`<circle cx="200" cy="44" r="19" fill="#fff" transform="rotate(${a} 200 66)"/>`).join('')}<circle cx="200" cy="66" r="14" fill="${B}"/><g transform="rotate(-4 200 200)"><rect x="150" y="164" width="100" height="70" rx="4" fill="${W}"/><path d="M164 184h72M164 200h50" stroke="${P}" stroke-width="6" stroke-linecap="round"/></g><path d="M48 212H352l-14 116a12 12 0 0 1-12 10H74a12 12 0 0 1-12-10z" fill="${K}"/><rect x="40" y="204" width="320" height="28" rx="8" fill="#5d2231"/>${heart(200,284,2.6,P)}`),
+mic:()=>svg('0 0 400 360',`<path d="M130-60L20 336H380L270-60z" fill="#5d2231"/><ellipse cx="200" cy="336" rx="180" ry="20" fill="#7a2b38"/>${pal(200,210,150,P,-6,1,1)}<path d="M112 186H288l-12 150H124z" fill="${C}"/><path d="M252 186h36l-12 150h-28z" fill="${K}" opacity=".2"/><path d="M104 168H296l10 26H94z" fill="#e8344f"/><rect x="146" y="222" width="86" height="62" rx="8" fill="none" stroke="${W}" stroke-width="5"/>${heart(189,254,1.8,W)}<path d="M128 170q-4-34 18-44" fill="none" stroke="${W}" stroke-width="6" stroke-linecap="round"/><rect x="138" y="104" width="22" height="34" rx="11" fill="${B}" transform="rotate(58 149 121)"/><g transform="rotate(8 336 110)"><rect x="288" y="48" width="96" height="112" fill="#fff"/><rect x="297" y="57" width="78" height="76" fill="${P}"/><g transform="translate(320 133) scale(.38)">${pal(0,0,140,C,5,1,0)}</g><g transform="translate(352 133) scale(.38)">${pal(0,0,120,W,-5,1,0)}</g></g>`),
+lamp:()=>svg('0 0 400 360',`<g class="glow"><circle cx="200" cy="150" r="176" fill="#ffd9a0"/><circle cx="200" cy="150" r="128" fill="#ffe9b8"/></g><ellipse cx="200" cy="340" rx="150" ry="13" fill="#7a2b38" opacity=".45"/><rect x="192" y="170" width="16" height="130" fill="${B}"/><path d="M136 338q0-44 64-44t64 44z" fill="${C}"/><path d="M222 297q42 8 42 41h-28q0-26-14-41z" fill="${K}" opacity=".2"/><path d="M142 48H258l52 138H90z" fill="${P}"/><path d="M232 48h26l52 138h-46z" fill="${K}" opacity=".13"/><path class="glow" d="M142 48H258l52 138H90z" fill="#fff" opacity=".55"/><path d="M90 186H310" stroke="${C}" stroke-width="10" stroke-linecap="round"/><path d="M142 48H258" stroke="${C}" stroke-width="8" stroke-linecap="round"/><path d="M252 190v44" stroke="${B}" stroke-width="4"/>${heart(252,244,1.1,B)}${heart(196,122,2.6,C)}`),
+home:()=>svg('0 0 400 360',`<ellipse cx="200" cy="334" rx="186" ry="15" fill="#8d0a20"/><rect x="270" y="52" width="38" height="80" fill="${K}"/>${heart(289,24,1.5,P)}<rect x="74" y="150" width="252" height="184" fill="${W}"/><rect x="288" y="150" width="38" height="184" fill="${K}" opacity=".14"/><path d="M40 164L200 34l160 130z" fill="${P}"/><path d="M40 164H360" stroke="${K}" stroke-width="10" stroke-linecap="round"/><rect x="100" y="192" width="112" height="92" rx="8" fill="${B}"/><clipPath id="win"><rect x="100" y="192" width="112" height="92" rx="8"/></clipPath><g clip-path="url(#win)"><g transform="translate(136 300) scale(.6)">${pal(0,0,120,C,6,1,0)}</g><g transform="translate(178 300) scale(.6)">${pal(0,0,106,W,-6,1,0)}</g></g><rect x="100" y="192" width="112" height="92" rx="8" fill="none" stroke="${K}" stroke-width="8"/><path d="M236 334V222a26 26 0 0 1 52 0v112z" fill="${C}"/><circle cx="276" cy="272" r="5" fill="${B}"/><circle cx="200" cy="112" r="20" fill="${B}"/>`),
+film:()=>svg('0 -50 400 400',`<g transform="translate(14 -84) rotate(-9 262 140)"><path d="M150 66H374v36a16 16 0 0 0 0 32v36H150v-36a16 16 0 0 0 0-32z" fill="${B}"/><path d="M316 72v92" stroke="${K}" stroke-width="4" stroke-dasharray="8 8"/>${word(233,112,'Avengers',29,K)}${word(233,146,'Doomsday',27,C)}</g><g transform="rotate(6 280 240)"><path d="M190 196H380v28a13 13 0 0 0 0 26v28H190v-28a13 13 0 0 0 0-26z" fill="${W}"/>${word(284,246,'2 kişilik',26,K)}</g><ellipse cx="128" cy="342" rx="100" ry="11" fill="#5d2231"/>${[[60,140],[92,118],[128,108],[164,120],[194,142],[80,152],[116,140],[150,144],[180,158]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="25" fill="${i%2?'#fff':'#ffe9b0'}"/>`).join('')}<path d="M40 158H214L190 340H64z" fill="#fff"/><path d="M40 158H75L89 340H64zM110 158h35l-5 182h-26zM180 158h34L190 340H165z" fill="${C}"/>`),
+bowl:()=>{const pin=(x,m,l)=>`<g transform="translate(${x} 318)"><path d="M-17-206a17 17 0 0 1 34 0c0 38-11 40-7 66C15-108 36-96 36-52 36-20 24 0 20 0H-20C-24 0-36-20-36-52c0-44 21-56 26-88 4-26-7-28-7-66z" fill="#fff"/><path d="M12-140c5 32 24 44 24 88C36-20 24 0 20 0H6c8-20 14-36 10-60-3-30-10-50-4-80z" fill="${K}" opacity=".13"/><path d="M-10-156q10 5 20 0M-10-142q10 5 20 0" stroke="${C}" stroke-width="7"/>${face(0,-66,l,m)}</g>`;return svg('0 0 400 350',`<rect y="296" width="400" height="54" rx="18" fill="#e8973a"/><ellipse cx="206" cy="322" rx="150" ry="10" fill="${K}" opacity=".2"/>${pin(70,0,8)}${pin(200,1,0)}${pin(330,0,-8)}<g class="pop" style="transform-origin:136px 300px"><circle cx="136" cy="296" r="40" fill="${C}"/><path d="M164 268a40 40 0 0 1-50 61 46 46 0 0 0 50-61z" fill="${K}" opacity=".25"/><g fill="${K}"><circle cx="126" cy="278" r="5"/><circle cx="142" cy="274" r="5"/><circle cx="136" cy="290" r="5"/></g></g>`)},
+together:()=>svg('0 0 400 360',`<circle cx="200" cy="96" r="92" fill="#dd2c49"/><circle cx="200" cy="96" r="62" fill="#ee5a72"/>${flame(200,140,1.75)}<g transform="rotate(7 136 330)">${stick(140,330,74,176,P)+face(140,212,8,1)}</g><g transform="rotate(-7 264 330)">${stick(260,330,74,176,W)+face(260,212,-8,1)}</g>${cake(200,282,330,70,W,P,'#8d0a20')}`),
+zero:()=>{const col=[C,B,W,K];return svg('0 0 400 360',`<ellipse cx="212" cy="194" rx="140" ry="166" fill="#e98aa4"/><path fill-rule="evenodd" fill="#7a2b38" d="M200 14a140 166 0 1 0 .1 0zM200 112a56 74 0 1 1-.1 0z"/><path fill-rule="evenodd" fill="${W}" d="M200 26a127 150 0 1 0 .1 0zM200 98a67 84 0 1 1-.1 0z"/>
+  ${Array.from({length:26},(_,i)=>{const t=i*2*Math.PI/26,k=i%2?-13:13;return `<rect x="-9" y="-3.5" width="18" height="7" rx="3.5" fill="${[C,B,P,K][i%4]}" transform="translate(${200+(97+k)*Math.cos(t)} ${180+(117+k)*Math.sin(t)}) rotate(${i*67})"/>`}).join('')}`)},
+wish:()=>svg('0 0 400 380',cake(200,205,340,150,C,P,'#5d2231')+cherry(52,192)+cherry(348,192)+[[105,P],[152,W],[200,B],[248,W],[295,P]].map(([x,c])=>stick(x,207,20,76,c)+flame(x,117,.9)).join(''))
+};
+
+/* ---- fotoğraflar ----
+   Bütün fotoğraflar aynı alanı kaplar: dik olan uzar, yatay olan genişler, hiçbiri kırpılmaz.
+   TASLAK true iken fotoğrafı olmayan günlerde boş çerçeve görünür; false olunca o günlerde büyük çizim görünür. */
+/* EK: fotoğraf ekleme aracının yazdığı liste {foto:{gun:[dosya]},fotolar:[4 dosya],kisi:[3 dosya],birEkim:dosya,video:dosya,son:[4-5 dosya]}. Taslakta boştur. */
+const EK={"foto":{"leaf":["foto/1.jpg"],"apart":["foto/2.jpg"],"night":["foto/3.jpg"],"gift":["foto/4.jpg"],"three":["foto/5.jpg"],"kiss":["foto/6.jpg"],"together":["foto/7.jpg"],"car":["foto/8.jpg"],"ferry":["foto/9.jpg"],"wed":["foto/10.jpg"],"style":["foto/11.jpg"],"aura":["foto/12.jpg"],"box":["foto/13.jpg"],"mic":["foto/14.jpg"],"lamp":["foto/15.jpg"],"frame":["foto/16.jpg","foto/17.jpg"],"home":["foto/18.jpg"],"film":["foto/19.jpg"],"bowl":["foto/20.jpg"],"secim":["foto/21.jpg"]},"fotolar":["foto/22.jpg","foto/23.jpg","foto/24.jpg","foto/25.jpg"],"kisi":["foto/26.jpg","foto/27.jpg","foto/28.jpg"],"video":"video/mesaj.mp4","son":["foto/29.jpg","foto/30.jpg","foto/31.jpg","foto/32.jpg"]};
+const TASLAK=!EK;
+/* gün: [çerçevedeki tarih, [en,boy] ...]; iki boyut yazılırsa sayfada iki fotoğraf olur. Listede olmayan günlerde çizim görünür. */
+const foto={leaf:['1 Mart',[946,1100]],apart:['2025',[948,1671]],night:['31 Ağustos',[1058,1600]],gift:['14 Eylül',[2316,3088]],three:['17 Eylül',[4032,3024]],kiss:['21 Eylül',[2316,3088]],together:['27 Eylül',[4032,3024]],car:['2 Ekim',[3024,4032]],ferry:['8 Ekim',[1548,1512]],wed:['26 Ekim',[1536,2048]],style:['28 Ekim',[1152,2048]],aura:['6 Kasım',[1536,2048]],box:['24 Kasım',[1570,1600]],mic:['26 Kasım',[4032,3024]],lamp:['28 Kasım',[982,1600]],frame:['',[1121,1569],[3024,4032]],home:['10 Aralık',[1200,1600]],film:['18 Aralık',[2316,3088]],bowl:['19 Aralık',[923,1587]],secim:['2026',[1536,2048]]};
+const yol={}; /* gün: [dosya ...], örnek gift:['foto/14-eylul.jpg'] */
+if(EK){Object.assign(yol,EK.foto);if(!EK.fotolar)$('fotolar').remove();if(!EK.foto.secim)$('secim').remove();if(!EK.video)$('vid').closest('section').remove()} /* boş kalan soru ve video sayfası çıkar */
+/* fotoğrafın gerçek oranı listedekinden farklıysa çerçeve fotoğrafa uyar */
+const uy=im=>{const f=()=>{if(!im.naturalWidth)return;const q=Math.max(.5,Math.min(1.8,im.naturalWidth/im.naturalHeight)),t=im.parentNode.style;t.setProperty('--r',q);t.setProperty('--q',Math.sqrt(q))};im.complete?f():im.onload=f};
+document.querySelectorAll('[data-art]').forEach(e=>{const k=e.dataset.art,d=art[k]?.()||'',[gun,...boy]=foto[k]||[],src=yol[k]||[];
+ const kare=boy.map((b,i)=>[src[i],b]).filter(x=>x[0]||TASLAK);
+ if(!kare.length){e.innerHTML=d;return}
+ e.classList.add('has');e.classList.toggle('iki',kare.length>1);
+ e.innerHTML=kare.map(([y,[w,h]],i)=>`<div class="photo pop" style="--r:${w/h};--q:${Math.sqrt(w/h)}">${y?`<img src="${y}" alt="${gun} fotoğrafımız">`:`<div>Fotoğraf buraya<br>${w} × ${h}</div>`}<b>${gun||'&nbsp;'}</b>${d&&i===kare.length-1?`<div class="stk">${d}</div>`:''}</div>`).join('');
+ e.querySelectorAll('img').forEach(uy)});
+
+/* son sayfa: dört köşe ve ortada bir fotoğraf; dört fotoğrafta ortada kalp durur */
+{const l=EK?(EK.son||[]).filter(Boolean):Array(5).fill('');$('kolaj').classList.toggle('bos',!l.length);
+ $('kolaj').innerHTML=l.map((y,i)=>`<div class="yer y${i}"><div class="photo pop" style="--r:.75;--q:.866;animation-delay:${i*.18}s">${y?`<img src="${y}" alt="Birlikte bir fotoğrafımız">`:'<div>Fotoğraf buraya</div>'}</div></div>`).join('')+(l.length===5?'':`<div class="yer y4"><div class="kalp">${svg('-13 -10 26 21',heart(0,0,1,C))}</div></div>`);
+ $('kolaj').querySelectorAll('img').forEach(uy)}
+
+/* ---- gezinme ---- */
+const deck=$('deck'),S=[...deck.children];let cur=-1,gecen=0,ready=false;
+$('bar').innerHTML=S.map(()=>'<i></i>').join('');
+/* data-gate olan sayfada doğru cevap verilmeden sonraki sayfalar gizli kalır */
+const gates=()=>{const g=S.findIndex(s=>'gate' in s.dataset);S.forEach((s,i)=>s.classList.toggle('gone',g>=0&&i>g))};
+const last=()=>S.filter(s=>!s.classList.contains('gone')).length-1;
+const nav=()=>{$('prev').disabled=cur===0;$('next').disabled=cur===0||cur>=last()};
+const open_=(el)=>{if(!('gate' in el.dataset))return;delete el.dataset.gate;gates();nav();const n=S.indexOf(el);if('bekle' in el.dataset||'kal' in el.dataset)gecen=0;else setTimeout(()=>{if(cur===n)go(n+1)},1800)};
+gates();
+const go=n=>{n=Math.max(0,Math.min(last(),n));deck.scrollTo({left:n*deck.clientWidth,behavior:calm?'auto':'smooth'})};
+const sync=()=>{const n=Math.round(deck.scrollLeft/deck.clientWidth);if(n===cur)return;cur=n;gecen=0;
+ S.forEach((s,i)=>{s.classList.toggle('on',i===n);s.inert=i!==n});[...$('bar').children].forEach((b,i)=>b.classList.toggle('lit',i<=n));
+ nav();if(!S[n].contains($('v'))){$('v')?.pause();if(geriAc&&ready){geriAc=false;acik=true;label(true)}}if(ready&&acik)cal();};
+deck.addEventListener('scroll',sync,{passive:true});
+const ro=new ResizeObserver(()=>{if(cur>=0)deck.scrollTo({left:cur*deck.clientWidth,behavior:'instant'})});ro.observe(deck);
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+deck.addEventListener('click',e=>{if(held||cur===0||e.target.closest('button,.opts,.days3'))return;go(cur+(e.clientX<innerWidth*.3?-1:1))});
+
+/* ---- otomatik geçiş: her sayfa SURE saniye; data-sn olan sayfa kendi süresini kullanır ----
+   Kapakta, cevap bekleyen sorularda, videoda ve son sayfada beklemez. Basılı tutunca durur. */
+const SURE=15;let once=Date.now(),down=0,held=false,durdu=false;
+const auto=()=>cur>0&&cur<S.length-1&&!('gate' in S[cur].dataset)&&!('bekle' in S[cur].dataset)&&!S[cur].contains($('v'));
+setInterval(()=>{const t=Date.now(),dt=Math.min(t-once,1000);once=t;const ok=auto();$('line').classList.toggle('no',!ok);
+ if(ok&&!down&&!durdu&&!document.hidden)gecen+=dt/1000;
+ const sn=+S[cur].dataset.sn||SURE;$('line').firstChild.style.transform=`scaleX(${Math.min(1,gecen/sn)})`;
+ if(ok&&gecen>=sn){gecen=0;go(cur+1)}},100);
+deck.addEventListener('pointerdown',()=>{down=Date.now();held=false});
+for(const x of['pointerup','pointercancel'])addEventListener(x,()=>{held=down>0&&Date.now()-down>350;down=0});
+deck.addEventListener('contextmenu',e=>e.preventDefault());
+$('play').onclick=()=>{durdu=!durdu;$('play').classList.toggle('off',durdu);$('play').setAttribute('aria-label',durdu?'Otomatik geçişi başlat':'Otomatik geçişi durdur')};
+
+/* ---- soru ---- */
+$('opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if('ok' in b.dataset){b.classList.add('yes');$('ans').textContent='Bildin. Zaten bir tek sen anlardın.';burst(innerWidth/2,innerHeight*.45,60);open_(b.closest('section'))}
+ else{b.classList.add('no');$('ans').textContent='O değil, bir daha dene.'}};
+
+/* ---- yılın günü ---- */
+/* seçenek: [yazı, fotoğraf dosyası ya da '', yedek çizim, doğru mu, renk] */
+const quiz=(id,opts,good,bad)=>{
+ $(id+'Q').innerHTML=opts.map(([t,src,d,ok,c],i)=>`<button id="${id}${i}" ${ok?'data-ok':''}><div class="ph ${c}" style="background:var(--bg)">${src?`<img src="${src}" alt="${t}">`:d}</div><span>${t}</span></button>`).join('');
+ $(id+'Q').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if('ok' in b.dataset){b.classList.add('yes');$(id+'A').textContent=good;burst(innerWidth/2,innerHeight*.45,60);open_($(id))}
+  else{b.classList.add('no');$(id+'A').textContent=bad}}};
+const bos='<em>Fotoğraf buraya</em>',gun=(k,ok,c)=>[foto[k][0],yol[k]?.[0]||'',TASLAK?bos:art[k](),ok,c]; /* günün kendi fotoğrafı */
+const aday=(c,x)=>svg('0 0 400 460',`<g transform="translate(200 440) scale(2)">${pal(0,0,180,c,x,1,0)}<path d="M-34-176l-6-42 22 18 18-28 18 28 22-18-6 42z" fill="${B}" stroke="${K}" stroke-width="3" stroke-linejoin="round"/></g>`);
+quiz('best',[gun('kiss',0,'red'),['1 Ekim',EK?.birEkim||'',art.one(),1,'butter'],gun('together',0,'choc')],'Bildin! Yılın günü 1 Ekim.','Bu da çok iyi ama seçimimizi hatırla.');
+/* yılın fotoğrafı: doğru cevap yok, dördüne de dokununca kilit açılır; asıl seçim sonraki sayfada (secim) */
+if($('fotolar')){$('fotolarQ').innerHTML=[0,1,2,3].map(i=>`<button id="fotolar${i}" aria-label="${i+1}. fotoğraf"><div class="ph cream" style="background:var(--bg)">${EK?`<img src="${EK.fotolar[i]}" alt="">`:bos}</div></button>`).join('');
+ $('fotolarQ').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.classList.add('yes');
+  if($('fotolarQ').querySelector('button:not(.yes)')){$('fotolarA').textContent='Bu fotoğraf da çok iyi ama bilemedin.';return}
+  $('fotolarA').textContent='Hepsine baktın. Şimdi benimkini gör.';if('gate' in $('fotolar').dataset)burst(innerWidth/2,innerHeight*.45,60);open_($('fotolar'))}}
+quiz('kelime',[['Ben','','',0,''],['Sen','','',0,''],['Biz','','',1,'']],'Bildin. Artık ben, sen diye değil, biz diye düşünüyoruz.','Eskiden öyleydi. Bir daha dene.');
+/* yılın kişisi: üç seçenek de o, hangisine dokunsa doğru */
+quiz('kisi',[['Sen',EK?.kisi?.[0]||'',TASLAK?bos:aday(P,-4),1,'choc'],['Yine sen',EK?.kisi?.[1]||'',TASLAK?bos:aday(W,0),1,'choc'],['Hep sen',EK?.kisi?.[2]||'',TASLAK?bos:aday(P,4),1,'choc']],'Başka aday yoktu, olamazdı zaten.','');
+/* üç fotoğraf aynı boyda durur, enleri kendi oranına göre değişir */
+[[1536,2048],[1126,2000],[900,1600]].forEach(([w,h],i)=>{const b=$('kisi'+i),im=b.querySelector('img'),r=q=>b.style.setProperty('--r',Math.max(.55,Math.min(.8,q)));r(w/h);if(im){const f=()=>im.naturalWidth&&r(im.naturalWidth/im.naturalHeight);im.complete?f():im.onload=f}});
+
+/* ---- video ---- */
+const VIDEO=EK?.video||''; /* örnek: 'video/mesaj.mp4' */
+if($('vid'))$('vid').innerHTML=VIDEO?`<video id="v" src="${VIDEO}" controls playsinline preload="metadata"></video>`:'<div><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#c4122f"/><path d="M39 28l36 22-36 22z" fill="#fff5ee"/></svg>Video buraya gelecek</div>';
+if(VIDEO){$('v').onplay=()=>{if(acik){geriAc=true;music(false)}};$('v').onended=()=>go(cur+1)} /* video başlayınca müzik susar */
+
+/* ---- abajur ---- */
+$('lampB').onclick=()=>{const l=$('lampS').classList.toggle('lit');$('lampB').textContent=l?'Lambayı söndür':'Lambayı yak';$('lampB').setAttribute('aria-pressed',l)};
+
+/* ---- sayaç ---- */
+const T0=Date.parse('2026-09-27T00:00:00+03:00'),NY=Date.parse('2027-01-01T00:00:00+03:00'),two=n=>String(n).padStart(2,'0');
+const put=(i,v)=>{v=String(v);if($(i).dataset.v!==v){$(i).dataset.v=v;$(i).innerHTML=[...v].map(c=>`<span class="dg">${c}</span>`).join('')}}; /* sabit genişlik: rakamlar oynamaz */
+const tick=()=>{const s=Math.max(0,Math.floor((Date.now()-T0)/1000)),d=Math.floor(s/86400);
+ put('days',d);put('hh',two(Math.floor(s/3600)%24));put('mm',two(Math.floor(s/60)%60));put('ss',two(s%60));
+ setTimeout(tick,1000-(Date.now()-T0)%1000+5)};
+tick();
+
+/* ---- final ---- */
+let out=false;
+$('blow').onclick=()=>{out=!out;$('end').classList.toggle('out',out);
+ if(out){$('endT').textContent=Date.now()<NY?'2027 de bizim olsun':'Mutlu yıllar sevgilim';$('endP').textContent='Dileğini söyleme, tutsun. Benimki zaten tuttu, şu an bu ekrana bakıyor.';$('blow').textContent='Yeniden yak';
+  for(let i=0;i<7;i++)setTimeout(()=>burst(innerWidth*(.15+.7*Math.random()),innerHeight*(.12+.35*Math.random()),70),i*380)}
+ else{$('endT').textContent='Bu yıl bana seni kazandırdı';$('endP').textContent='Bir dilek daha tut.';$('blow').textContent='Mumları üfle'}};
+
+/* ---- havai fişek ---- */
+const cv=$('fx'),cx=cv.getContext('2d');let ps=[],run=false;
+function burst(x,y,n){if(calm)return;for(let i=0;i<n;i++){const a=Math.random()*7,v=2+Math.random()*6;ps.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:[C,P,W,B][i%4],r:2+Math.random()*4})}
+ if(!run){run=true;cv.width=innerWidth;cv.height=innerHeight;requestAnimationFrame(draw)}}
+function draw(){cx.clearRect(0,0,cv.width,cv.height);ps=ps.filter(p=>p.l>0);
+ for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.vx*=.975;p.vy=p.vy*.975+.07;p.l-=.012;cx.globalAlpha=Math.max(0,p.l);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}
+ cx.globalAlpha=1;if(ps.length)requestAnimationFrame(draw);else run=false}
+
+/* ---- müzik kutusu: tarayıcıda üretilen küçük bir ezgi ---- */
+let ac,master,timer,step=0,at=0;
+const chords=[[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,67]],tune=[79,,76,,72,,74,76, 76,,72,,69,,71,72, 72,,69,,65,,67,69, 71,,74,,79,,74,];
+const note=(m,t,g,len)=>{const o=ac.createOscillator(),v=ac.createGain();o.type='triangle';o.frequency.value=440*2**((m-69)/12);v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.008);v.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(v).connect(master);o.start(t);o.stop(t+len)};
+const sched=()=>{while(at<ac.currentTime+.6){const i=step%32,c=chords[i>>3];note(c[[0,2,1,3][i%4]],at,.1,1);if(tune[i])note(tune[i],at,.17,1.7);if(i%8===0)note(c[0]-12,at,.16,2.4);at+=.29;step++}};
+const label=on=>{$('snd').setAttribute('aria-label',on?'Müziği kapat':'Müziği aç');$('snd').setAttribute('aria-pressed',on)};
+
+/* ---- şarkılar ----
+   Bir sayfaya şarkı koymak için section'a data-muzik="muzik/sarki.mp3" yaz.
+   Şarkı, data-muzik yazan bir sonraki sayfaya kadar sürer; data-muzik="yok" sessizlik, data-muzik="" müzik kutusu. */
+let acik=false,geriAc=false;
+const au=new Audio();au.loop=true;
+const sarki=()=>{for(let i=cur;i>=0;i--)if('muzik' in S[i].dataset)return S[i].dataset.muzik;return ''};
+const kutu=async on=>{clearInterval(timer);if(!on){await ac?.suspend();return}
+ if(!ac){ac=new(window.AudioContext||webkitAudioContext)();master=ac.createGain();master.gain.value=.55;master.connect(ac.destination)}
+ await ac.resume();if(!acik||calan){ac.suspend();return}
+ clearInterval(timer);at=Math.max(at,ac.currentTime+.05);sched();timer=setInterval(sched,200)};
+let calan='',bozuk={};
+/* şarkıları sırayla önden indir, sayfa değişince beklemeden başlasın */
+const hazir={},indir=async()=>{for(const u of new Set(S.map(x=>x.dataset.muzik)))if(u&&u!=='yok'&&!hazir[u])try{const a=await fetch(u);if(a.ok)hazir[u]=URL.createObjectURL(new Blob([await a.arrayBuffer()],{type:'audio/mpeg'}))}catch{}};
+const cal=()=>{const m=acik?sarki():'';calan=bozuk[m]?'':m;
+ if(calan==='yok'){au.pause();kutu(false)}
+ else if(calan){kutu(false);if(au.dataset.s!==calan){au.dataset.s=calan;au.src=hazir[calan]||calan}
+  const bu=calan;au.play().catch(e=>{if(e.name==='NotSupportedError'){bozuk[bu]=1;if(calan===bu)cal()}})}
+ else{au.pause();kutu(acik).catch(()=>{})}};
+const music=on=>{acik=on;label(on);cal()};
+$('snd').onclick=()=>{geriAc=false;music(!acik)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(acik){geriAc=true;music(false)}}else if(geriAc&&!($('v')&&!$('v').paused)){geriAc=false;music(true)}});
+/* ilk şarkı bu dokunuşla çalar, telefon sonraki şarkılara da böyle izin verir */
+$('start').onclick=()=>{geriAc=false;music(true);go(1)};
+sync();ready=true;indir();
+}
+</script>
+</body>
+</html>
